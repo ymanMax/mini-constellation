@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "loading-custom": "../../components/LoadingCustom",
+    "nav-custom": "../../components/NavCustom"
+  }
+}
