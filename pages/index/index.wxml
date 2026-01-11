@@ -22,6 +22,9 @@
       <view class="navtab_li {{dateActiveIndex == index ?'active':''}}" wx:for="{{dateNavData}}" wx:for-index="index" bindtap="changeDate" wx:key="key" data-index="{{index}}">
         {{item.name}}
       </view>
+      <view class="navtab_li" bindtap="goToMatch">
+        配对
+      </view>
       <view class="star_date">
         <view>{{starInfo.vdate}}</view>
       </view>

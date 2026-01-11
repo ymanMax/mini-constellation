@@ -1,0 +1,199 @@
+.container_match {
+  background: linear-gradient(180deg, #735AFD 0%, #E8E5FF 100%);
+  min-height: 100vh;
+  
+  .main_body {
+    padding: 40rpx;
+  }
+  
+  .match_title {
+    text-align: center;
+    font-size: 32rpx;
+    color: white;
+    margin-bottom: 40rpx;
+    font-weight: bold;
+  }
+  
+  .select_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 60rpx;
+    
+    .star_select {
+      flex: 1;
+      background: white;
+      border-radius: 20rpx;
+      padding: 30rpx;
+      box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
+      
+      .select_label {
+        font-size: 28rpx;
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 20rpx;
+        text-align: center;
+      }
+      
+      .star_list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20rpx;
+        
+        .star_item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 20rpx;
+          border-radius: 15rpx;
+          background: #f5f5f5;
+          transition: all 0.3s ease;
+          width: 100rpx;
+          
+          &:active {
+            transform: scale(0.95);
+          }
+          
+          &.active {
+            background: #735AFD;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4rpx 12rpx rgba(115, 90, 253, 0.3);
+          }
+          
+          .star_icon {
+            margin-bottom: 10rpx;
+          }
+          
+          .star_name {
+            font-size: 24rpx;
+          }
+        }
+      }
+    }
+    
+    .vs_container {
+      margin: 0 30rpx;
+      align-self: center;
+      
+      .vs_text {
+        font-size: 48rpx;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+  
+  .match_btn {
+    width: 100%;
+    height: 88rpx;
+    background: #f5f5f5;
+    color: #999;
+    font-size: 32rpx;
+    font-weight: bold;
+    text-align: center;
+    line-height: 88rpx;
+    border-radius: 44rpx;
+    margin-bottom: 40rpx;
+    transition: all 0.3s ease;
+    
+    &.active {
+      background: #735AFD;
+      color: white;
+      box-shadow: 0 8rpx 20rpx rgba(115, 90, 253, 0.3);
+    }
+    
+    &.active:active {
+      transform: scale(0.95);
+    }
+  }
+  
+  .result_container {
+    background: white;
+    border-radius: 20rpx;
+    padding: 40rpx;
+    box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
+    
+    .result_header {
+      text-align: center;
+      margin-bottom: 40rpx;
+      
+      .result_title {
+        font-size: 36rpx;
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 20rpx;
+      }
+      
+      .match_score {
+        .score_num {
+          font-size: 80rpx;
+          color: #735AFD;
+          font-weight: bold;
+        }
+        
+        .score_text {
+          font-size: 28rpx;
+          color: #666;
+        }
+      }
+    }
+    
+    .result_content {
+      .result_desc {
+        font-size: 28rpx;
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 40rpx;
+        text-align: center;
+      }
+      
+      .analysis_container {
+        .analysis_item {
+          margin-bottom: 40rpx;
+          
+          .analysis_label {
+            font-size: 30rpx;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 20rpx;
+          }
+          
+          .analysis_value {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15rpx;
+            
+            text {
+              font-size: 28rpx;
+              color: #735AFD;
+              margin-right: 20rpx;
+              font-weight: bold;
+            }
+            
+            .star_rating {
+              display: flex;
+              
+              .star {
+                margin-right: 8rpx;
+                color: #ddd;
+                
+                &.active {
+                  color: #FFD700;
+                }
+              }
+            }
+          }
+          
+          .analysis_text {
+            font-size: 26rpx;
+            color: #666;
+            line-height: 1.6;
+          }
+        }
+      }
+    }
+  }
+}

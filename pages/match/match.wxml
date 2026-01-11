@@ -1,0 +1,109 @@
+<view class="container_match">
+  <loading-custom wx:if="{{loading}}"></loading-custom>
+  <!-- 顶部导航栏 -->
+  <nav-custom title="星座配对" bgColor="background-color: rgba(115, 90, 253, 1);" textColor="white"></nav-custom>
+  <view class="main_body">
+    <view class="match_title">
+      <text>选择两个星座进行配对</text>
+    </view>
+    
+    <view class="select_container">
+      <!-- 第一个星座选择 -->
+      <view class="star_select">
+        <view class="select_label">我的星座</view>
+        <view class="star_list">
+          <view class="star_item {{selectedStar1 == index ? 'active' : ''}}" wx:for="{{starList}}" wx:key="index" bindtap="selectStar1" data-index="{{index}}">
+            <iconfont class="star_icon" name="{{item.icon}}" size="40"></iconfont>
+            <text class="star_name">{{item.astroname}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- VS中间标识 -->
+      <view class="vs_container">
+        <view class="vs_text">VS</view>
+      </view>
+      
+      <!-- 第二个星座选择 -->
+      <view class="star_select">
+        <view class="select_label">TA的星座</view>
+        <view class="star_list">
+          <view class="star_item {{selectedStar2 == index ? 'active' : ''}}" wx:for="{{starList}}" wx:key="index" bindtap="selectStar2" data-index="{{index}}">
+            <iconfont class="star_icon" name="{{item.icon}}" size="40"></iconfont>
+            <text class="star_name">{{item.astroname}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 配对按钮 -->
+    <view class="match_btn {{selectedStar1 !== null && selectedStar2 !== null ? 'active' : ''}}" bindtap="startMatch" wx:if="{{selectedStar1 !== null && selectedStar2 !== null}}">
+      <text>开始配对</text>
+    </view>
+    
+    <!-- 配对结果 -->
+    <view class="result_container" wx:if="{{matchResult}}">
+      <view class="result_header">
+        <view class="result_title">配对结果</view>
+        <view class="match_score">
+          <text class="score_num">{{matchResult.score}}</text>
+          <text class="score_text">配对指数</text>
+        </view>
+      </view>
+      
+      <view class="result_content">
+        <!-- 配对描述 -->
+        <view class="result_desc">
+          <text>{{matchResult.description}}</text>
+        </view>
+        
+        <!-- 详细分析 -->
+        <view class="analysis_container">
+          <view class="analysis_item">
+            <view class="analysis_label">爱情指数</view>
+            <view class="analysis_value">
+              <text>{{matchResult.loveScore}}%</text>
+              <view class="star_rating">
+                <block wx:for="{{5}}" wx:key="*this">
+                  <iconfont class="star {{matchResult.loveScore >= 20 * (index + 1) ? 'active' : ''}}" name="icon-pingfen" size="24"></iconfont>
+                </block>
+              </view>
+            </view>
+            <view class="analysis_text">{{matchResult.loveDesc}}</view>
+          </view>
+          
+          <view class="analysis_item">
+            <view class="analysis_label">事业指数</view>
+            <view class="analysis_value">
+              <text>{{matchResult.careerScore}}%</text>
+              <view class="star_rating">
+                <block wx:for="{{5}}" wx:key="*this">
+                  <iconfont class="star {{matchResult.careerScore >= 20 * (index + 1) ? 'active' : ''}}" name="icon-pingfen" size="24"></iconfont>
+                </block>
+              </view>
+            </view>
+            <view class="analysis_text">{{matchResult.careerDesc}}</view>
+          </view>
+          
+          <view class="analysis_item">
+            <view class="analysis_label">财运指数</view>
+            <view class="analysis_value">
+              <text>{{matchResult.moneyScore}}%</text>
+              <view class="star_rating">
+                <block wx:for="{{5}}" wx:key="*this">
+                  <iconfont class="star {{matchResult.moneyScore >= 20 * (index + 1) ? 'active' : ''}}" name="icon-pingfen" size="24"></iconfont>
+                </block>
+              </view>
+            </view>
+            <view class="analysis_text">{{matchResult.moneyDesc}}</view>
+          </view>
+          
+          <view class="analysis_item">
+            <view class="analysis_label">配对建议</view>
+            <view class="analysis_text">{{matchResult.suggestion}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
