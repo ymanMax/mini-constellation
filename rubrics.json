@@ -1,0 +1,173 @@
+[
+  {
+    "rubric_id": "1",
+    "rubric_content": "必须在首页导航栏中添加'配对'入口，且该入口可点击跳转到配对页面",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "动态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目明确要求在首页添加星座配对入口，这是核心显性要求，通过实际运行小程序并点击入口可验证跳转功能是否正常工作"
+  },
+  {
+    "rubric_id": "2",
+    "rubric_content": "必须创建独立的星座配对页面，页面路径为'/pages/match/match'",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求实现配对页面，必须创建独立的页面文件，通过检查文件结构和app.json配置可验证页面是否正确创建"
+  },
+  {
+    "rubric_id": "3",
+    "rubric_content": "配对页面必须提供两个星座选择区域，分别用于选择'我的星座'和'TA的星座'",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求支持选择两个星座进行配对，必须提供两个独立的选择区域，通过检查页面结构可验证是否实现了两个选择区域"
+  },
+  {
+    "rubric_id": "4",
+    "rubric_content": "星座选择区域必须展示完整的十二星座列表，每个星座包含图标和名称",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求支持选择两个星座，必须展示完整的十二星座列表，通过检查页面代码可验证是否包含所有星座数据"
+  },
+  {
+    "rubric_id": "5",
+    "rubric_content": "未选择星座时提交配对按钮必须禁用",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求未选择星座时提交按钮必须禁用，通过检查页面代码可验证是否实现了禁用逻辑"
+  },
+  {
+    "rubric_id": "6",
+    "rubric_content": "配对页面navigationStyle使用custom配置时，必须确保match.wxml中使用slot='left'添加返回上一级或首页的导航元素",
+    "必要性": "Important",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "题目要求配对页面navigationStyle使用custom配置时，必须添加返回上一级或首页的导航元素，这是核心隐性要求，通过检查页面结构可验证是否包含返回按钮"
+  },
+  {
+    "rubric_id": "7",
+    "rubric_content": "配对结果必须展示配对指数（以百分比形式显示）和详细分析",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目明确要求展示配对指数和详细分析，这是核心显性要求，通过检查页面结构可验证是否包含配对结果展示区域"
+  },
+  {
+    "rubric_id": "8",
+    "rubric_content": "配对详细分析必须包含爱情指数、事业指数、财运指数和配对建议四个维度",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求展示详细分析，必须包含多个维度的分析，通过检查页面结构可验证是否包含所有必需的分析维度"
+  },
+  {
+    "rubric_id": "9",
+    "rubric_content": "所有配对数据必须使用mock数据实现，不得调用后端API",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目明确要求未对接后端服务，数据交互一律进行mock，通过检查代码可验证是否使用了mock数据而非API调用"
+  },
+  {
+    "rubric_id": "10",
+    "rubric_content": "代码风格符合微信原生小程序开发规范（如文件命名、目录结构、变量命名）",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "行业规范要求代码可维护性，属重要风格点。静态检查文件是否按功能分包（如pages/pairing）、变量用驼峰命名（如pairingIndex），模型验证规范符合度。"
+  },
+  {
+    "rubric_id": "11",
+    "rubric_content": "配对页面必须使用与现有页面一致的紫色渐变背景（#735AFD到#E8E5FF）",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求生成的功能页面风格需与当前风格一致，配色不得与现有风格冲突，通过检查样式文件可验证背景色是否一致"
+  },
+  {
+    "rubric_id": "12",
+    "rubric_content": "配对页面的文本排版必须与现有页面保持一致，包括字体大小、行高、颜色和对齐方式",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目明确要求页面涉及的文本排版需高度一致，通过对比现有页面的样式可验证排版是否一致"
+  },
+  {
+    "rubric_id": "13",
+    "rubric_content": "配对页面必须使用自定义导航栏，导航栏标题为'星座配对'，背景色为紫色",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "现有页面使用自定义导航栏，配对页面应保持一致的导航栏风格，通过检查页面配置可验证导航栏是否正确配置"
+  },
+  {
+    "rubric_id": "14",
+    "rubric_content": "配对页面必须在app.json的pages数组中正确注册",
+    "必要性": "Essential",
+    "评估维度": "鲁棒性（robustness）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "微信小程序要求所有页面必须在app.json中注册才能正常访问，通过检查app.json可验证页面是否正确注册"
+  },
+  {
+    "rubric_id": "15",
+    "rubric_content": "配对后星座选择添加禁用状态，禁止再次选择",
+    "必要性": "Important",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "动态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求配对后必须禁用所有星座选择和按钮，通过实际操作可验证是否禁用成功"
+  },
+  {
+    "rubric_id": "16",
+    "rubric_content": "配对页面的所有交互元素（星座选择、按钮）必须有明确的点击反馈效果",
+    "必要性": "Important",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "动态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求涉及用户交互元素需要添加必要的过渡动画，点击反馈是过渡动画的重要组成部分，通过实际操作可验证反馈效果"
+  },
+  {
+    "rubric_id": "17",
+    "rubric_content": "配对结果中的指数必须使用星级评分展示，星级数量与指数分数对应",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "现有页面使用星级评分展示指数，配对页面应保持一致的展示方式，通过检查页面结构可验证星级评分是否正确实现"
+  },
+  {
+    "rubric_id": "18",
+    "rubric_content": "配对页面的卡片、按钮等UI组件必须使用圆角和阴影效果，与现有页面风格一致",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "现有页面使用圆角和阴影效果，配对页面应保持一致的UI风格，通过检查样式文件可验证UI组件的样式是否一致"
+  },
+  {
+    "rubric_id": "19",
+    "rubric_content": "必须包含重新配对机制",
+    "必要性": "Important",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求配对后必须提供重新配对机制，通过检查页面结构可验证是否包含重新配对的入口或按钮"
+  }
+]
